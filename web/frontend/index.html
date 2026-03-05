@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas MCP - Data Analysis Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Pandas MCP</h1>
+                <p>Data Analysis Platform</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>Data Files</h3>
+                    <button class="nav-btn active" data-view="upload">
+                        <span class="icon">📁</span> Upload File
+                    </button>
+                    <button class="nav-btn" data-view="files">
+                        <span class="icon">📂</span> My Files
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Analysis</h3>
+                    <button class="nav-btn" data-view="chat" id="chatNavBtn" disabled>
+                        <span class="icon">💬</span> Chat
+                    </button>
+                    <button class="nav-btn" id="summaryReportBtn" disabled>
+                        <span class="icon">📄</span> 总结成报告
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot" id="connectionStatus"></span>
+                    <span id="statusText">Connecting...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload View -->
+            <section class="view active" id="uploadView">
+                <div class="view-header">
+                    <h2>Upload Data File</h2>
+                    <p>Upload a CSV or Excel file to begin analysis</p>
+                </div>
+
+                <div class="upload-container">
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-icon">📤</div>
+                        <h3>Drag and drop your file here</h3>
+                        <p>or click to browse</p>
+                        <p class="upload-hint">Supported formats: CSV, XLSX, XLS (Max 100MB)</p>
+                        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                    </div>
+
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p id="progressText">Uploading...</p>
+                    </div>
+
+                    <div class="upload-result" id="uploadResult" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h3>File uploaded successfully!</h3>
+                        <p id="uploadFileName"></p>
+                        <button class="btn btn-primary" id="analyzeBtn">Start Analysis</button>
+                    </div>
+                </div>
+
+                <div class="recent-files" id="recentFiles" style="display: none;">
+                    <h3>Recent Files</h3>
+                    <div class="file-list" id="recentFileList"></div>
+                </div>
+            </section>
+
+            <!-- Files View -->
+            <section class="view" id="filesView">
+                <div class="view-header">
+                    <h2>My Files</h2>
+                    <p>Manage your uploaded data files</p>
+                </div>
+
+                <div class="files-container">
+                    <div class="file-grid" id="fileGrid">
+                        <!-- Files will be loaded here -->
+                    </div>
+                    <div class="empty-state" id="filesEmpty" style="display: none;">
+                        <div class="empty-icon">📂</div>
+                        <h3>No files uploaded yet</h3>
+                        <p>Upload a CSV or Excel file to get started</p>
+                        <button class="btn btn-primary" onclick="switchView('upload')">Upload File</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat View -->
+            <section class="view" id="chatView">
+                <div class="view-header">
+                    <h2>Chat</h2>
+                    <p>Ask one question, get an answer, then visualize</p>
+                </div>
+
+                <div class="query-container">
+                    <div class="file-selector" id="chatFileSelector">
+                        <label for="chatFileSelect">Select File:</label>
+                        <select id="chatFileSelect">
+                            <option value="">-- Select a file --</option>
+                        </select>
+                    </div>
+
+                    <div class="result-card" id="chatMessages" style="padding: 16px; max-height: 480px; overflow: auto; display: flex; flex-direction: column; gap: 12px;">
+                        <div style="color:#666;">Start by asking a question about your data.</div>
+                    </div>
+
+                    <div class="query-input-area" style="margin-top: 12px;">
+                        <div class="query-input-wrapper">
+                            <textarea
+                                id="chatInput"
+                                placeholder="Ask a question about your data..."
+                                rows="3"
+                            ></textarea>
+                            <button class="btn btn-primary" id="sendChatBtn">
+                                <span class="icon">💬</span> Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

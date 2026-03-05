@@ -1,0 +1,14 @@
+{
+  "include": [
+    "web",
+    "pandas-mcp-server"
+  ],
+  "executionEnvironments": [
+    {
+      "root": "./",
+      "extraPaths": [
+        "pandas-mcp-server"
+      ]
+    }
+  ]
+}
